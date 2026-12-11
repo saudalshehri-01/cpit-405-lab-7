@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "CPIT-405 Lab 7 — Unsplash",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "unsplash_access_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "query",
+      "value": "mountains",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Search photos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Client-ID {{unsplash_access_key}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.unsplash.com/search/photos?query={{query}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "unsplash",
+            "com"
+          ],
+          "path": [
+            "search",
+            "photos"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "{{query}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Search succeeds', () => pm.response.to.have.status(200));",
+              "pm.test('Includes results', () => pm.expect(pm.response.json().results).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
